@@ -1,5 +1,7 @@
 # AI Tutor — Grounded RAG Chatbot with Automatic Diagram Retrieval
 
+**Demo Video:** [Watch the Walkthrough on Google Drive](https://drive.google.com/file/d/1vaT9rDBjLgNw9EO7N4m4xdI3XnznK_r_/view?usp=sharing)
+
 A local-first, grounded textbook Q&A tutor built with **FastAPI**, **PyMuPDF**, **NumPy**, and **Ollama** (`nomic-embed-text` + `llama3.2:3b`). Upload a textbook chapter PDF, ask questions in a clean single-page web UI, receive concise answers strictly grounded in the chapter with page/section citations, and automatically view a matching educational diagram only when relevant.
 
 ---
