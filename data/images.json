@@ -1,0 +1,88 @@
+[
+  {
+    "id": "img_001",
+    "filename": "SchoolBellVibration.png",
+    "title": "School Bell Vibration",
+    "keywords": [
+      "school bell",
+      "striking bell",
+      "hammer",
+      "ringing bell",
+      "vibrating metal",
+      "touching bell"
+    ],
+    "description": "A hanging brass school bell struck by a wooden mallet, showing vibrations on the bell surface and concentric sound waves radiating outward."
+  },
+  {
+    "id": "img_002",
+    "filename": "VibrationOfRubberBand.png",
+    "title": "Stretched Rubber Band Vibration",
+    "keywords": [
+      "rubber band",
+      "stretched rubber",
+      "plucking",
+      "back and forth",
+      "to and fro",
+      "oscillation"
+    ],
+    "description": "A hand plucking a stretched rubber band, illustrating back-and-forth vibrating motion that produces sound."
+  },
+  {
+    "id": "img_003",
+    "filename": "VocalCordsDiagram.png",
+    "title": "Human Vocal Cords and Voice Box",
+    "keywords": [
+      "vocal cords",
+      "voice box",
+      "larynx",
+      "air from lungs",
+      "human voice",
+      "speech"
+    ],
+    "description": "Diagram of the human voice box showing air pushed upward from the lungs past the vocal cords, causing them and the air between them to vibrate."
+  },
+  {
+    "id": "img_004",
+    "filename": "MusicalInstrumentsVibrationChart.png",
+    "title": "Musical Instruments Vibration Chart",
+    "keywords": [
+      "musical instruments",
+      "sitar",
+      "flute",
+      "drum",
+      "vibrating strings",
+      "vibrating air column",
+      "vibrating membrane"
+    ],
+    "description": "Three-panel comparison chart of musical instruments: a sitar with vibrating strings, a flute with a vibrating air column, and a drum with a vibrating stretched membrane."
+  },
+  {
+    "id": "img_005",
+    "filename": "CompressionAndRefraction.png",
+    "title": "Tuning Fork Compressions and Rarefactions",
+    "keywords": [
+      "tuning fork",
+      "compression",
+      "rarefaction",
+      "longitudinal",
+      "wave propagation",
+      "pressure regions"
+    ],
+    "description": "A vibrating tuning fork producing alternating high-pressure compression and low-pressure rarefaction regions along the direction of wave propagation."
+  },
+  {
+    "id": "img_006",
+    "filename": "ReflectionOfSound.png",
+    "title": "Reflection of Sound Experiment",
+    "keywords": [
+      "reflection",
+      "hard plywood",
+      "cardboard tube",
+      "angle of incidence",
+      "angle of reflection",
+      "echo",
+      "stopwatch"
+    ],
+    "description": "Experiment demonstrating reflection of sound from a hard plywood surface using two angled cardboard tubes, a soft wood divider, a stopwatch, and a listener."
+  }
+]

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tutor — Grounded Chapter Q&amp;A</title>
+  <style>
+    :root {
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --border: #dce4ea;
+      --text: #162633;
+      --muted: #5a6d7e;
+      --accent: #0d7a73;
+      --accent-hover: #0a5f59;
+      --accent-soft: #e6f4f2;
+      --error-bg: #fdf2f2;
+      --error-text: #9b1c1c;
+      --user-bg: #0d7a73;
+      --user-text: #ffffff;
+      --bot-bg: #f8fafb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      display: grid;
+      gap: 1.25rem;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px rgba(16, 38, 51, 0.04);
+    }
+
+    .upload-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+
+    input[type="file"] {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    button {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1.1rem;
+      font-size: 0.925rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.825rem;
+      font-weight: 500;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .error-banner {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      background: var(--error-bg);
+      color: var(--error-text);
+      font-size: 0.875rem;
+      border: 1px solid #f8b4b4;
+    }
+
+    .chat-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 460px;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 0.5rem 0 1rem;
+      max-height: 540px;
+    }
+
+    .empty-state {
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+      margin: auto;
+      padding: 2rem 1rem;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--user-bg);
+      color: var(--user-text);
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--bot-bg);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .diagram-box {
+      margin-top: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 0.65rem;
+      max-width: 420px;
+    }
+
+    .diagram-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    .diagram-box figcaption {
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .citations {
+      margin-top: 0.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .citation-pill {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 0.65rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .chat-form input[type="text"] {
+      flex: 1;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    .chat-form input[type="text"]:disabled {
+      background: #f1f5f7;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>AI Tutor</h1>
+        <p class="subtitle">Grounded textbook Q&amp;A with automatic diagram retrieval</p>
+      </div>
+      <div id="topicBadge" class="subtitle">No chapter loaded</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-label="Upload Chapter PDF">
+      <h2 style="font-size: 1rem; font-weight: 600;">1. Upload Chapter PDF</h2>
+      <form id="uploadForm" class="upload-row">
+        <input id="pdfInput" type="file" accept=".pdf,application/pdf" />
+        <button id="uploadBtn" type="submit">Upload &amp; Index</button>
+      </form>
+      <div id="uploadStatus"></div>
+      <div id="uploadError"></div>
+    </section>
+
+    <section class="card chat-card" aria-label="Tutor Chat">
+      <h2 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem;">2. Ask a Question</h2>
+      <div id="messages" class="messages">
+        <div id="emptyState" class="empty-state">
+          Upload a textbook chapter PDF above to start asking questions.
+        </div>
+      </div>
+      <div id="chatError"></div>
+      <form id="chatForm" class="chat-form">
+        <input
+          id="questionInput"
+          type="text"
+          placeholder="Ask a question from the uploaded chapter..."
+          disabled
+          autocomplete="off"
+        />
+        <button id="sendBtn" type="submit" disabled>Ask</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      let activeTopicId = null;
+
+      const uploadForm = document.getElementById("uploadForm");
+      const pdfInput = document.getElementById("pdfInput");
+      const uploadBtn = document.getElementById("uploadBtn");
+      const uploadStatus = document.getElementById("uploadStatus");
+      const uploadError = document.getElementById("uploadError");
+      const topicBadge = document.getElementById("topicBadge");
+
+      const messagesEl = document.getElementById("messages");
+      const emptyState = document.getElementById("emptyState");
+      const chatError = document.getElementById("chatError");
+      const chatForm = document.getElementById("chatForm");
+      const questionInput = document.getElementById("questionInput");
+      const sendBtn = document.getElementById("sendBtn");
+
+      function formatErrorDetail(payload, fallback) {
+        if (!payload || payload.detail === undefined || payload.detail === null) {
+          return fallback;
+        }
+        if (typeof payload.detail === "string") {
+          return payload.detail;
+        }
+        if (Array.isArray(payload.detail)) {
+          const parts = payload.detail.map(function (item) {
+            if (item && typeof item.msg === "string") {
+              return item.msg;
+            }
+            return JSON.stringify(item);
+          });
+          return parts.join("; ");
+        }
+        return fallback;
+      }
+
+      function showError(container, message) {
+        container.textContent = "";
+        if (!message) {
+          return;
+        }
+        const banner = document.createElement("div");
+        banner.className = "error-banner";
+        banner.textContent = message;
+        container.appendChild(banner);
+      }
+
+      function appendUserMessage(text) {
+        if (emptyState && emptyState.parentNode === messagesEl) {
+          messagesEl.removeChild(emptyState);
+        }
+        const wrap = document.createElement("div");
+        wrap.className = "msg user";
+        const body = document.createElement("div");
+        body.className = "msg-text";
+        body.textContent = text;
+        wrap.appendChild(body);
+        messagesEl.appendChild(wrap);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+
+      function appendBotMessage(data) {
+        if (emptyState && emptyState.parentNode === messagesEl) {
+          messagesEl.removeChild(emptyState);
+        }
+        const wrap = document.createElement("div");
+        wrap.className = "msg bot";
+
+        const body = document.createElement("div");
+        body.className = "msg-text";
+        body.textContent = data.answer || "";
+        wrap.appendChild(body);
+
+        if (data.image && typeof data.image.url === "string" && data.image.url.startsWith("/static/images/")) {
+          const figure = document.createElement("figure");
+          figure.className = "diagram-box";
+
+          const img = document.createElement("img");
+          img.src = data.image.url;
+          img.alt = data.image.title || "Chapter diagram";
+          figure.appendChild(img);
+
+          const caption = document.createElement("figcaption");
+          caption.textContent = (data.image.title || "Diagram") + " (score " + String(data.image.score) + ")";
+          figure.appendChild(caption);
+
+          wrap.appendChild(figure);
+        }
+
+        if (Array.isArray(data.sources) && data.sources.length > 0) {
+          const citeWrap = document.createElement("div");
+          citeWrap.className = "citations";
+          data.sources.forEach(function (src) {
+            const pill = document.createElement("span");
+            pill.className = "citation-pill";
+            const pagesText = Array.isArray(src.pages) ? src.pages.join(", ") : "";
+            pill.textContent = "p. " + pagesText + " · " + (src.section || "Chapter Overview");
+            citeWrap.appendChild(pill);
+          });
+          wrap.appendChild(citeWrap);
+        }
+
+        messagesEl.appendChild(wrap);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+
+      uploadForm.addEventListener("submit", async function (evt) {
+        evt.preventDefault();
+        showError(uploadError, "");
+        uploadStatus.textContent = "";
+
+        const file = pdfInput.files && pdfInput.files[0];
+        if (!file) {
+          showError(uploadError, "Please choose a PDF file first.");
+          return;
+        }
+
+        uploadBtn.disabled = true;
+        uploadBtn.textContent = "Indexing...";
+        try {
+          const formData = new FormData();
+          formData.append("file", file);
+
+          const resp = await fetch("/upload", {
+            method: "POST",
+            body: formData,
+          });
+          const data = await resp.json().catch(function () { return null; });
+          if (!resp.ok) {
+            showError(uploadError, formatErrorDetail(data, "Upload failed (" + resp.status + ")."));
+            return;
+          }
+
+          activeTopicId = data.topicId;
+          questionInput.disabled = false;
+          sendBtn.disabled = false;
+          topicBadge.textContent = "Topic: " + activeTopicId;
+
+          const pill = document.createElement("span");
+          pill.className = "status-pill";
+          pill.textContent =
+            "Indexed " + data.pages + " pages, " + data.chunks + " chunks" +
+            (data.reused ? " (cached)" : "");
+          uploadStatus.appendChild(pill);
+        } catch (err) {
+          showError(uploadError, "Network error while uploading PDF.");
+        } finally {
+          uploadBtn.disabled = false;
+          uploadBtn.textContent = "Upload & Index";
+        }
+      });
+
+      chatForm.addEventListener("submit", async function (evt) {
+        evt.preventDefault();
+        showError(chatError, "");
+
+        if (!activeTopicId) {
+          showError(chatError, "Please upload a PDF first.");
+          return;
+        }
+
+        const question = questionInput.value;
+        appendUserMessage(question);
+        questionInput.value = "";
+
+        questionInput.disabled = true;
+        sendBtn.disabled = true;
+        sendBtn.textContent = "Thinking...";
+
+        try {
+          const resp = await fetch("/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              topicId: activeTopicId,
+              question: question,
+            }),
+          });
+          const data = await resp.json().catch(function () { return null; });
+          if (!resp.ok) {
+            showError(chatError, formatErrorDetail(data, "Request failed (" + resp.status + ")."));
+            return;
+          }
+          appendBotMessage(data);
+        } catch (err) {
+          showError(chatError, "Network error while contacting tutor.");
+        } finally {
+          questionInput.disabled = false;
+          sendBtn.disabled = false;
+          sendBtn.textContent = "Ask";
+          questionInput.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
